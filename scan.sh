@@ -62,12 +62,13 @@ for skill in "${skills[@]}"; do
   echo "::group::$(esc "$skill")"
   echo "::stop-commands::$token"
   code=0
-  skillspector scan "$skill" --format markdown --output "$report" "${args[@]}" || code=$?
-  [[ -f $report ]] && cat "$report"
+  # SkillSpector 2.13+ rejects --output on Windows (no O_NOFOLLOW/dir_fd).
+  skillspector scan "$skill" --format markdown "${args[@]}" > "$report" || code=$?
+  [[ -s $report ]] && cat "$report"
   echo "::$token::"
   echo "::endgroup::"
   # ponytail: GitHub drops a step summary over 1 MiB; split per skill if repos get that large.
-  [[ -f $report ]] && { cat "$report"; echo; } >> "$summary"
+  [[ -s $report ]] && { cat "$report"; echo; } >> "$summary"
   if (( code )); then
     echo "::error title=skillspector::$(esc "$skill") failed the scan (exit $code)"
     status=1
