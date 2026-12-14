@@ -6,7 +6,7 @@ A GitHub Action that installs [NVIDIA SkillSpector](https://github.com/NVIDIA/sk
 
 - **One skill or many.** Point it at a skill, or at a directory of skills. Each skill is scanned on its own, so your baseline file still applies.
 - **No token, no key.** The action asks for no permissions and no secrets. It runs static analysis unless you turn LLM analysis on.
-- **66 packages hash-locked.** SkillSpector 2.12.0 and its 65 dependencies install from a lockfile, wheels only, every hash checked. The upstream install command leaves the dependencies unpinned.
+- **77 packages hash-locked.** SkillSpector 2.13.8 and its 76 dependencies install from a lockfile, wheels only, every hash checked. The upstream install command leaves the dependencies unpinned.
 - **Dependabot updates it.** A SkillSpector upgrade arrives as a bump of this action. A `uv tool install git+…@<sha>` line in a workflow is invisible to Dependabot.
 - **Linux, macOS, and Windows** GitHub-hosted runners.
 
@@ -41,7 +41,7 @@ The job this action replaces, as it stands in a repository that ships skills:
 ```yaml
 steps:
   - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-  - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+  - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
   - run: uv tool install git+https://github.com/NVIDIA/skillspector.git@89e90872e2ec813bcb137bf6b3145c92e55811ae
   - run: |
       status=0
@@ -78,7 +78,7 @@ steps:
 
 | Output | What it holds |
 |---|---|
-| `version` | The installed SkillSpector version, for example `2.12.0`. |
+| `version` | The installed SkillSpector version, for example `2.13.8`. |
 | `report-dir` | Directory with one Markdown report per scanned skill, named `<skill>.md`. |
 
 ## Baseline

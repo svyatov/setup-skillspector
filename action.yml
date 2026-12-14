@@ -28,7 +28,7 @@ inputs:
 
 outputs:
   version:
-    description: The installed SkillSpector version, for example 2.12.0.
+    description: The installed SkillSpector version, for example 2.13.8.
     value: ${{ steps.install.outputs.version }}
   report-dir:
     description: Directory holding one Markdown report per scanned skill.
@@ -37,9 +37,10 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
-        version: 0.12.19
+        version: 0.13.12
+        require-checksums: true
         enable-cache: false
 
     - id: install

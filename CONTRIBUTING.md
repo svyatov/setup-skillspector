@@ -15,7 +15,7 @@ You need [uv](https://docs.astral.sh/uv/), shellcheck, and Docker. CI runs these
 
 ```bash
 shellcheck scan.sh
-uvx zizmor@1.30.1 .
+uvx zizmor@1.33.1 .
 docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12
 ```
 
@@ -31,11 +31,11 @@ PATH="$venv/bin:$PATH" INPUT_PATH=tests/fixtures/fail bash scan.sh   # exits 1
 
 ## Updating SkillSpector
 
-SkillSpector is not on PyPI, so the lockfile installs the wheel attached to its GitHub release.
+SkillSpector is published on PyPI under the `nvidia` organization and also attaches distributions to GitHub releases.
 
-1. In `requirements.in`, change both version numbers in the wheel URL.
-2. Rerun the `uv pip compile` command recorded at the top of `requirements.txt`. Set `--exclude-newer` to the day after the SkillSpector release, so dependencies resolve as they stood when it shipped.
-3. Confirm the `skillspector @` line in `requirements.txt` carries the same sha256 as the release asset: `gh release view vX.Y.Z -R NVIDIA/skillspector --json assets --jq '.assets[].digest'`.
+1. In `requirements.in`, update the pinned `skillspector==X.Y.Z` version.
+2. Rerun the `uv pip compile` command recorded at the top of `requirements.txt` with `--upgrade`. Set `--exclude-newer` to the day after the SkillSpector release (or a later date if a transitive security fix requires it).
+3. Confirm the `skillspector==X.Y.Z` hashes in `requirements.txt` match the GitHub release assets: `gh release view vX.Y.Z -R NVIDIA/skillspector --json assets --jq '.assets[].digest'`.
 4. Add a CHANGELOG entry. A SkillSpector upgrade can add findings to a scan that passed before, so it ships as a minor release of this action.
 
 ## Releasing

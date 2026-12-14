@@ -1,1 +1,1 @@
-skillspector @ https://github.com/NVIDIA/SkillSpector/releases/download/v2.12.0/skillspector-2.12.0-py3-none-any.whl
+skillspector==2.13.8
